@@ -35,6 +35,8 @@ def main():
     source.TASKS['5']=([burden.national,burden.weight_sensitivity,burden.selection_odds,burden.composition],burden.layout5,(190,194),[(185,74),(105,83),(105,83),(185,87)],'Fig5_small_burden')
     source.TASKS['S3']=([burden.state_map,burden.state_population,burden.size_prevalence,source.rp3.projected_cost3],burden.layout_s3,(190,192),[(125,88),(110,101),(185,78),(185,83)],'FigS3_geographic_scenarios')
     source.TASKS['S1']=([source.shared_panel(supporting.interval_coverage),source.shared_panel(supporting.interval_width),source.shared_panel(supporting.fraction()),source.shared_panel(supporting.fraction(True))],supporting.layout_s1,(190,142),[(105,81)]*2+[(105,85)]*2,'FigS1_interval_completion')
+    # SI Fig. S3 rows 1-2 (panels a-d); the former Fig. S6 is drawn below it as panels e-j
+    source.TASKS['S3M']=(source.TASKS['S1'][0],supporting.layout_s3_merged,(190,108),[(105,81)]*2+[(105,85)]*2,'FigS3_partA')
     source.TASKS['S2']=([supporting.scenario_forest('systems'),supporting.scenario_forest('people'),source.shared_panel(source.feature_dumbbell('systems')),source.shared_panel(source.feature_dumbbell('people')),source.rp3.ablation_dots3],supporting.layout_s2,(190,182),[(115,96),(115,96),(110,78),(110,78),(180,78)],'FigS2_design_sensitivity')
     source.TASKS['7']=([source.tr4b.rules_scatter4,source.depth_eff,direct.mse,source.rp3.depth_coverage3,direct.coverage],source.tr4b.layout7_three_rows,(190,202),[(105,95),(120,95),(185,85),(115,95),(115,95)],'Fig7_next_round_design')
     (OUTPUT/'checks/figure_registry.json').write_text(json.dumps([{'number':number,'folder':values[4],'panels':len(values[0]),'canvas_mm':values[2]} for number,values in source.TASKS.items()],indent=2),encoding='utf-8')

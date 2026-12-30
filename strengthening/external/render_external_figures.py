@@ -76,20 +76,27 @@ def state_facets(fig,ss,left_space=.16):
     g=ss.subgridspec(1,2,wspace=left_space)
     return [fig.add_subplot(g[0,i]) for i in range(2)]
 
+CALN=pd.read_csv(O/'calendar_cohort_comparison.csv')
 def panel_prevalence(fig,ss,ctx):
-    axes=state_facets(fig,ss,.16)
+    """Exceeding share of repeat-monitored systems under two cohort definitions, with predictions for the same systems.
+    These are cohort proportions; neither cohort is a probability sample of the state."""
+    g=ss.subgridspec(2,1,height_ratios=[.13,1],hspace=.34);la=fig.add_subplot(g[0]);la.axis('off')
+    la.legend(handles=[Patch(fc=C[k],ec=INK,lw=.9,label=l) for k,l in [('observed','Observed in cohort'),('frozen','National model'),('ratio','National ratio')]],
+              loc='center',ncol=3,handlelength=1.1,handletextpad=.4,columnspacing=1.4,borderpad=0)
+    axes=state_facets(fig,g[1],.13)
     for ax,(st,name) in zip(axes,STATES):
-        rows=CAL[CAL.state.eq(st)];unc=rows[rows.prediction_method.eq('Uncorrected')].iloc[0]
-        rat=rows[rows.prediction_method.eq('National ratio')].iloc[0]
-        vals=np.array([unc.observed,unc.predicted,rat.predicted])*100
-        ax.bar(np.arange(3),vals,color=[C['observed'],C['frozen'],C['ratio']],edgecolor=INK,linewidth=.9,width=.62,zorder=2)
-        ax.errorbar(2,vals[2],yerr=[[100*(rat.predicted-rat.lo)],[100*(rat.hi-rat.predicted)]],fmt='none',ecolor=INK,elinewidth=1.2,capsize=3,zorder=3)
-        for x,v in enumerate(vals):
-            y=v+.35 if x!=2 else 100*rat.hi+.35
-            ax.text(x,y,f'{v:.2f}',ha='center',va='bottom',fontsize=12)
-        ax.set_xticks([0,1,2],['Observed','National\nmodel','National\nratio']);ax.set_yticks([0,5,10]);ax.set_ylim(0,14)
-        ax.set_title(f'{name} (n = {int(unc.n):,})',fontsize=12,pad=7)
-        style(ax,ylabel='Cohort exceedance (%)' if st=='MI' else None)
+        rat=CAL[CAL.state.eq(st)&CAL.prediction_method.eq('National ratio')].iloc[0];ticks=[]
+        for c,(cohort,label) in enumerate([('count_window','Count-matched'),('calendar_aligned','Calendar-aligned')]):
+            r=CALN[CALN.state.eq(st)&CALN.cohort.eq(cohort)].iloc[0];ticks.append(f'{label}\n({int(r.positives)}/{int(r.n):,})')
+            bars=[('observed',r.prevalence*100),('frozen',r.mean_f*100)]+([('ratio',rat.predicted*100)] if c==0 else [])
+            x0=c*1.12-.3 if c==0 else c*1.12-.15
+            for i,(key,v) in enumerate(bars):
+                x=x0+i*.3;ax.bar(x,v,color=C[key],edgecolor=INK,linewidth=.9,width=.27,zorder=2);top=v
+                if key=='ratio':ax.errorbar(x,v,yerr=[[v-100*rat.lo],[100*rat.hi-v]],fmt='none',ecolor=INK,elinewidth=1.2,capsize=3,zorder=3);top=100*rat.hi
+                ax.text(x,top+.3,f'{v:.1f}',ha='center',va='bottom',fontsize=12)
+        ax.set_xticks([0,1.12],ticks);ax.set_xlim(-.55,1.6);ax.set_yticks([0,5,10]);ax.set_ylim(0,14.4)
+        ax.set_title(f'{name} cohort',fontsize=12,pad=5)
+        style(ax,ylabel='Share of cohort\nexceeding (%)' if st=='MI' else None)
 
 def panel_auc(fig,ss,ctx):
     axes=state_facets(fig,ss,.16)
@@ -115,10 +122,10 @@ def panel_selection(fig,ss,ctx):
             ax.errorbar(i,p*100,yerr=[[100*(p-ci.low)],[100*(ci.high-p)]],fmt='none',ecolor=INK,lw=1.15,capsize=3,zorder=3)
             ax.text(i,100*ci.high+3.6,f'{k:,}/{n:,}',ha='center',va='bottom',fontsize=12)
         ax.set_xticks([0,1],['<4 ng/L','≥4 ng/L']);ax.set_ylim(0,116);ax.set_yticks([0,50,100]);ax.set_title(name,fontsize=12,pad=7)
-        style(ax,ylabel='Follow-up eligible (%)' if st=='MI' else None)
+        style(ax,xlabel='Initial concentration',ylabel='Eligible for\nfollow-up (%)' if st=='MI' else None)
 
 def main_layout(fig):
-    g=fig.add_gridspec(3,1,left=.07,right=.99,top=.985,bottom=.035,hspace=.06,height_ratios=[1,1,1])
+    g=fig.add_gridspec(3,1,left=.07,right=.99,top=.985,bottom=.035,hspace=.06,height_ratios=[1.02,.82,.86])
     return [g[i,0] for i in range(3)]
 
 def endpoint_panel(state):
@@ -186,6 +193,7 @@ if __name__=='__main__':
         layout.save_modules([endpoint_panel('MI'),endpoint_panel('WA'),transition_panel('MI'),transition_panel('WA'),precision_panel(False),precision_panel(True)],'Fig_S5','Fig_S5',supp_layout,figsize_mm=(190,210),sizes_mm=[(115,82)]*6)
     # Exact displayed data travel with the statistical source, independent of plots.
     fd=P/'figure_data';fd.mkdir(exist_ok=True)
+    CALN.to_csv(fd/'Fig_6a_cohort_definitions.csv',index=False)
     CAL[CAL.prediction_method.isin(['Uncorrected','National ratio'])].to_csv(fd/'Fig_6a_calibration.csv',index=False)
     M[M.model.isin(['f','available_neighbours','cold_neighbours'])&M.subset.eq('all')&M.resampling.eq('spatial_0.5degree')].to_csv(fd/'Fig_6b_spatial_auc.csv',index=False)
     SEL[SEL.unit.eq('system')&SEL.subgroup.eq('early_index')&SEL.initial_condition.eq('first_detect4')].to_csv(fd/'Fig_6c_followup_eligibility.csv',index=False)

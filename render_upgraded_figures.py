@@ -81,8 +81,8 @@ def national_counts(fig, ss, ctx):
     """Counts of exceeding systems and associated service population; the hatched segment is the burden that
     the uncorrected larger-system prediction omits relative to the model-assisted estimate."""
     row = ss.subgridspec(1, 2, wspace=.10)
-    for j, (target, scale, unit, xmax, ticks) in enumerate([('systems', 1e3, 'Exceeding systems (thousands)', 8.6, [0, 2, 4, 6, 8]),
-                                                             ('people', 1e6, 'People served (millions)', 3.3, [0, 1, 2, 3])]):
+    for j, (target, scale, unit, xmax, ticks) in enumerate([('systems', 1e3, 'Exceeding systems (10³)', 8.6, [0, 2, 4, 6, 8]),
+                                                             ('people', 1e6, 'Service population (10⁶)', 3.3, [0, 1, 2, 3])]):
         ax = fig.add_subplot(row[j]); rows = {}
         for y, (key, label, k) in enumerate(EST):
             r = B[(B.group == 'all') & (B.estimand == target) & (B.estimator == key)].iloc[0]; rows[k] = r
@@ -124,12 +124,20 @@ def selection_odds(fig, ss, ctx):
     ax = fig.add_subplot(ss)
     ax.fill_between(ODDS.gamma, 0, ODDS.system_prevalence * 100, color=COL['systems'], alpha=.18, lw=0, zorder=1)
     ax.plot(ODDS.gamma, ODDS.system_prevalence * 100, color=COL['systems'], lw=1.8, zorder=3)
-    r = ODDS.iloc[np.argmin(abs(ODDS.gamma - 1))]
-    ax.plot(r.gamma, r.system_prevalence * 100, ls='', marker='o', ms=6.2, mfc=COL['systems'], mec=INK, mew=.6, zorder=4)
+    # Conditional 95% interval of the model-assisted estimate, beside the scenario range for odds ratios of 0.5 and 2.
+    m = B[(B.group == 'all') & (B.estimand == 'systems') & (B.estimator == 'ANCHOR PPI++')].iloc[0]
+    ax.axhspan(m.kg_lo * 100, m.kg_hi * 100, color=COL['assisted'], alpha=.32, lw=0, zorder=1.5)
+    ax.text(.268, m.kg_hi * 100 + .6, 'Conditional\n95% interval', ha='left', va='bottom', fontsize=11.5, linespacing=.95)
+    for g0 in [.5, 1, 2]:
+        r = ODDS.iloc[np.argmin(abs(ODDS.gamma - g0))]; v = r.system_prevalence * 100
+        ax.plot(r.gamma, v, ls='', marker='o', ms=6.2, mfc=COL['systems'], mec=INK, mew=.6, zorder=4)
+        if g0 != 1:
+            ax.text(r.gamma * (1.08 if g0 < 1 else .93), v + (-.7 if g0 < 1 else .7), f'{v:.1f}%', ha='left' if g0 < 1 else 'right',
+                    va='top' if g0 < 1 else 'bottom', fontsize=12)
     ax.axvline(1, color=MUTED, lw=.8, ls='--', zorder=2)
     ax.set_xscale('log'); ax.minorticks_off(); ax.set_xticks([.25, .5, 1, 2, 4], ['0.25', '0.5', '1', '2', '4'])
     ax.set_xlim(.25, 4); ax.set_ylim(0, 27); ax.set_yticks([0, 10, 20])
-    sty(ax, 'Exceedance-odds ratio\n(unmonitored / observed)', 'Exceeding systems (%)')
+    sty(ax, 'Assumed odds ratio\n(unmonitored / observed)', 'Exceeding systems (%)')
 
 
 def butterfly(fig, ss, ctx):
@@ -157,7 +165,7 @@ def butterfly(fig, ss, ctx):
 
 
 def layout5(fig):
-    g = fig.add_gridspec(3, 1, height_ratios=[.92, 1.0, 1.02], left=.065, right=.99, top=.99, bottom=.045, hspace=.13)
+    g = fig.add_gridspec(3, 1, height_ratios=[.80, 1.0, .95], left=.065, right=.99, top=.99, bottom=.045, hspace=.13)
     middle = g[1].subgridspec(1, 2, wspace=.13)
     return [g[0], middle[0], middle[1], g[2]]
 

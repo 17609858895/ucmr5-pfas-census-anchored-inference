@@ -369,7 +369,7 @@ def feature_dumbbell(est):
             ax.plot(vals,[i,i],color=MUTED,lw=1.0)
             for v,c,m in zip(vals,[PAL[1],PAL[3]],['s','D']):ax.plot(v,i,ls='',marker=m,color=c,mec=INK,mew=.5,ms=6)
         ax.set_yticks(range(3),[l for k,l in keys]);ax.set_ylim(2.7,-.6);ax.set_xlim(.9,2.5);ax.set_xticks([1,1.5,2,2.5]);ax.axvline(1,color=MUTED,ls='--',lw=.8)
-        style(ax,'Efficiency: '+('systems' if est=='systems' else 'people served'))
+        style(ax,'Efficiency:\n'+('systems' if est=='systems' else 'population'))
     return draw
 
 def save(num,builders,layout,size,sizes,folder):

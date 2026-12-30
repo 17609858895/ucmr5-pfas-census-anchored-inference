@@ -129,3 +129,14 @@ python draw_graphical_abstract.py --outdir reproduced_plots/graphical_abstract
 ```
 
 Fig. 7e is drawn from the same aggregate rows as Fig. 7a,b. The graphical abstract reads `fig5_burden.csv` and `external_primary_R12_B300.csv` from `strengthening/reference_results` and uses the contiguous-U.S. outline in `graphical_abstract_us_outline.json` (U.S. Census Bureau 2024 cartographic boundaries) as background only. Fig. 1d and Fig. 3a are drawn by the base plotting code (`run_current_figures.py --only 1 3`) and need the complete historical figure-data inputs; `analysis/f01b_cell_summary.py` regenerates the Fig. 1d cell counts from `data_derived/small_frame_anchor.parquet`.
+
+## Additional sensitivity analyses (December 2026)
+
+`strengthening/revision/` holds scripts r01 to r08: random, spatial-block, state and EPA-region validation with calibration; hyperparameter tuning and alternative tree ensembles; TreeSHAP values and partial dependence; difference-estimator coefficient, unmeasured selection, missing coordinates and covariate balance; other PFAS endpoints; designs without labels from the target region; completion fraction, visit costs and system weight; and results below the reporting level. Each script, its Supporting Information section and its output table are listed in [strengthening/revision/README.md](strengthening/revision/README.md). Install `requirements-revision.txt` before running them. Aggregate outputs are stored in `strengthening/reference_results/revision`.
+
+```bash
+python run_strengthening.py install-reference --workdir reproduced_plots
+python run_strengthening.py figures-revision --workdir reproduced_plots
+```
+
+The same release redraws all figures with less space between panels (`compact_layout.py`), uniform terms, the conditional interval beside the selection scenarios in Fig. 5c and both cohort definitions in Fig. 6a. SI Fig. S3 is composed from two parts by `compose_si_fig3.py`. Previously reported numerical results are unchanged. Checks are recorded in `strengthening/REVISION_20261231_VALIDATION.json`.

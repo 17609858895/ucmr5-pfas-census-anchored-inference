@@ -13,13 +13,14 @@ Plotting scripts keep their original output names so that the rebuild and audit 
 | `Fig_7` | Fig. 7 (panel e: allocation × sampling-depth MSE grid) | `render_upgraded_figures.py --only 7` (adds `strengthening/method/external_neyman_two_phase.py` results) |
 | `Fig_S4` (spatial diagnostics) | Fig. S1 | `strengthening/spatial/render_spatial_figures.py` |
 | `Fig_S2` | Fig. S2 | `plotting/generate_refined_figures.py` |
-| `Fig_S1` (interval and completion sensitivities) | Fig. S3 | `plotting/generate_refined_figures.py` |
+| `FigS3_partA` (interval and completion sensitivities) + `FigS3_partB` (completion and inference sensitivities) | Fig. S3 (a–d, e–j) | `plotting/refine_jhm_figures.py --only S3M`, `strengthening/method/render_method_figures.py --only merged-si`, then `compose_si_fig3.py` |
 | `Fig_S3` (burden and cost scenarios) | Fig. S4 | `plotting/generate_refined_figures.py` |
 | `Fig_S5` | Fig. S5 | `strengthening/external/render_external_figures.py` |
-| `Fig_S6` | Fig. S6 | `strengthening/method/render_method_figures.py` |
-| `Graphical_Abstract` | Graphical abstract (separate files in submission root) | `draw_graphical_abstract.py --outdir <new folder>`; also dispatched by `render_upgraded_figures.py --only GA` |
+| `Fig_S6` (validation under geographic shift) | Fig. S6 | `strengthening/revision/render_revision_figures.py` |
+| `Fig_S7` (interpretation of the national predictor) | Fig. S7 | `strengthening/revision/render_revision_figures.py` |
+| `Graphical_Abstract` | Graphical abstract | `draw_graphical_abstract.py --outdir <new folder>`; also dispatched by `render_upgraded_figures.py --only GA` |
 
-The same-depth Neyman comparison in Fig. 7 and Table S15 is produced by
+The same-depth Neyman comparison in Fig. 7 and Table S16 is produced by
 
 ```
 python -m strengthening.method.external_neyman_two_phase --cohort <external_schedule_systems.csv> --primary <external_primary_R12_B300.csv> --out <output folder>

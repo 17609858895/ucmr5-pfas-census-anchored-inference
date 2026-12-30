@@ -100,7 +100,7 @@ def burden(fig,ss,ctx):
     g=ss.subgridspec(2,1,height_ratios=[compact(.19,.10),1],hspace=compact(.08,.13))
     raw=tuple(Line2D([],[],ls='',marker='s',ms=5.3,mfc='white',mec=COL[e],mew=1.2) for e in ['systems','people'])
     corr=tuple(Line2D([],[],ls='',marker='o',ms=5.3,mfc=COL[e],mec=INK,mew=.5) for e in ['systems','people'])
-    la=fig.add_subplot(g[0]);la.axis('off');la.legend([raw,corr],['Prediction mean','Working correction'],handler_map={tuple:HandlerTuple(ndivide=None,pad=.15)},loc='center',ncol=2,handlelength=2,handletextpad=.35,columnspacing=1.0)
+    la=fig.add_subplot(g[0]);la.axis('off');la.legend([raw,corr],['Prediction mean','Model-assisted'],handler_map={tuple:HandlerTuple(ndivide=None,pad=.15)},loc='center',ncol=2,handlelength=2,handletextpad=.35,columnspacing=1.0)
     grid=g[1].subgridspec(1,2,wspace=compact(.15,.10))
     keys=['frozen_production','available_neighbours','cold_neighbours','cold_coordinates_neighbours']
     labels=['National\nmodel','Available\nneighbours','Region-excluded\nneighbours','Region-excluded\nno IDs']
@@ -187,7 +187,7 @@ def regional_support(fig,ss,ctx):
     offsets={1:(7,4),2:(5,4),3:(6,-5),4:(-6,8),5:(6,7),6:(6,5),7:(6,-4),9:(8,-18),10:(5,4)}
     for r in d.itertuples():
         dx,dy=offsets[r.region]
-        kw={'bbox':dict(facecolor='white',edgecolor='none',pad=.1),'arrowprops':dict(arrowstyle='-',color=MUTED,lw=.6,shrinkA=2,shrinkB=3)} if r.region==9 else {}
+        kw={'bbox':dict(facecolor='white',edgecolor='none',pad=.1),'arrowprops':dict(arrowstyle='-',color=MUTED,lw=.6,shrinkA=2,shrinkB=3)} if r.region==9 else {'bbox':dict(facecolor='white',edgecolor='none',pad=.1)} if r.region==3 else {}
         ax.annotate('R'+str(r.region),(r.cold_fraction,r.auc),xytext=(dx,dy),textcoords='offset points',fontsize=12,ha='left' if dx>=0 else 'right',va='bottom',**kw)
     ax.axhline(.5,color=MUTED,ls='--',lw=.8,zorder=0)
     ax.set_xlim(-.025,.55);ax.set_ylim(.05,1);ax.set_xticks([0,.25,.5]);ax.set_yticks([0,.25,.5,.75,1]);sty(ax,'Neighbour support\nfraction','Regional AUC')

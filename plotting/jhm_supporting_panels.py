@@ -11,6 +11,13 @@ def layout_s1(fig):
     legend_strip(fig,g[2,:],[Line2D([],[],color=c,marker='o',ms=4,label=str(n)) for c,n in zip([PAL[1],PAL[3],PAL[4]],[150,300,600])],3,title='Budget (full-schedule system equivalents)',handlelength=1.05,labelspacing=.3)
     return [g[1,0],g[1,1],g[3,0],g[3,1]]
 
+def layout_s3_merged(fig):
+    """SI Fig. S3 rows 1-2 (a-d) at reduced height: taller legend strips keep their text clear of the panels."""
+    g=fig.add_gridspec(4,2,height_ratios=[.17,1,.40,1],left=.065,right=.99,top=.99,bottom=.06,wspace=.095,hspace=.050)
+    legend_strip(fig,g[0,:],[Line2D([],[],color=c,marker='o',ms=4,label=l) for _,l,c in source.IV],4,handlelength=1.05,columnspacing=1.0)
+    legend_strip(fig,g[2,:],[Line2D([],[],color=c,marker='o',ms=4,label=str(n)) for c,n in zip([PAL[1],PAL[3],PAL[4]],[150,300,600])],3,title='Budget (full-schedule system equivalents)',handlelength=1.05,labelspacing=.3)
+    return [g[1,0],g[1,1],g[3,0],g[3,1]]
+
 def interval_coverage(fig,ss,ctx):
     source.interval_panel()(fig,ss,ctx)
     for ax in fig.axes:
@@ -59,7 +66,7 @@ def scenario_forest(target):
         ax.set_ylim(5.55,-.55);ax.axvline(1,color=MUTED,lw=.8,ls='--',zorder=1)
         if target=='systems':ax.set_xlim(0,5);ax.set_xticks([0,1,2,3,4,5])
         else:ax.set_xlim(0,2.25);ax.set_xticks([0,.5,1,1.5,2])
-        style_axis(ax,xlabel='Relative efficiency',ylabel='Systems' if target=='systems' else 'People served',tick_size=12.5,label_size=13.5)
+        style_axis(ax,xlabel='Relative efficiency',ylabel='Systems' if target=='systems' else 'Population',tick_size=12.5,label_size=13.5)
     return draw
 
 def layout_s2(fig):

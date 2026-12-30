@@ -93,7 +93,7 @@ def layout1_round3(fig):
 
 def coverage_by_size3(fig,ss,ctx):
     ax=fig.add_subplot(ss);d=f1.COV;y=np.arange(len(d));off=.13
-    for i,(key,col,lab,mk) in enumerate([('systems','share_systems','Systems','o'),('people','share_people','People served','s')]):
+    for i,(key,col,lab,mk) in enumerate([('systems','share_systems','Systems','o'),('people','share_people','Service population','s')]):
         yy=y+(i-.5)*2*off
         ax.hlines(yy,.25,d[col]*100,color=C[key],lw=1.3)
         ax.plot(d[col]*100,yy,ls='',marker=mk,ms=5,color=C[key],mec=INK,mew=.45,label=lab)

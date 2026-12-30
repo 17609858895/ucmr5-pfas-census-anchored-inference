@@ -32,6 +32,7 @@ STAGES={
  'completion-audit':'method.audit_estimators',
  'completion-summary':'method.finalize_method_handoff',
  'figures-method':'method.render_method_figures',
+ 'figures-revision':'revision.render_revision_figures',
 }
 
 def main():
@@ -65,7 +66,7 @@ def main():
   if args.stage=='install-reference':
    import shutil,hashlib
    paths.prepare_outputs()
-   for group,target in [('external',paths.EXTERNAL_RESULTS),('spatial',paths.SPATIAL_RESULTS),('method',paths.METHOD_RESULTS),('figure_data',paths.WORKDIR/'figure_data')]:
+   for group,target in [('external',paths.EXTERNAL_RESULTS),('spatial',paths.SPATIAL_RESULTS),('method',paths.METHOD_RESULTS),('revision',paths.WORKDIR/'results/revision'),('figure_data',paths.WORKDIR/'figure_data')]:
     source=REPO/'strengthening/reference_results'/group
     if not source.exists():continue
     for f in source.rglob('*'):

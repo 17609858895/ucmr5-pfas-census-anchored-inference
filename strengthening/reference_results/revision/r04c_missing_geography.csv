@@ -1,0 +1,13 @@
+target,case,share,total,lo,hi
+systems,all systems (primary),0.07858819255204613,4447.384404712842,3034.5646483985443,6243.828799332736
+systems,exclude no-coordinate systems from frame and sample,0.07973510709845288,4290.625848074848,2950.3741963323673,5986.565629735334
+systems,coordinate-known estimate + none exceeds,0.07583583693652433,4291.625848074848,,
+systems,coordinate-known estimate + cell-mean rate,0.07979903700505668,4515.9073031531625,,
+systems,coordinate-known estimate + cell upper 95% limits,0.08400962576925874,4754.188731908122,,
+systems,coordinate-known estimate + all exceed (worst case),0.1248719027420411,7066.625848074848,,
+people,all systems (primary),0.06721613038072391,1896154.9391367529,1453144.6893922614,2423674.729978923
+people,exclude no-coordinate systems from frame and sample,0.06812151107779628,1843593.5038453238,1417443.0652927677,2349918.624314719
+people,coordinate-known estimate + none exceeds,0.06539189203778414,1844693.5038453238,,
+people,coordinate-known estimate + cell-mean rate,0.06816227647573489,1922845.5501707157,,
+people,coordinate-known estimate + cell upper 95% limits,0.07049379828200325,1988617.360651621,,
+people,coordinate-known estimate + all exceed (worst case),0.10564705850109372,2980284.503845324,,

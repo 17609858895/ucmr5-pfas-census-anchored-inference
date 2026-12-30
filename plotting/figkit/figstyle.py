@@ -313,13 +313,18 @@ def schematic(ax, filename):
 
 
 def _export(fig, folder, stem, letters_on):
-    report = refine_layout(fig)
+    if letters_on:
+        from compact_layout import compact
+        report, compaction = compact(fig, refine_layout, _panel_bbox, LETTER_PT, stem)
+    else:
+        report, compaction = refine_layout(fig), None
     letters = add_letters(fig, report) if letters_on else []
     style = audit_style(fig)
     style['actual_categorical_artists']=audit_categorical_artists(fig)
     style.update(alignment_max_residual_pt=max((r["max_residual_pt"] for r in report), default=0),
                  panel_letters=letters, label_overlaps=audit_overlaps(fig))
     style['canvas_mm'] = (fig.get_size_inches()*25.4).tolist()
+    style['compaction'] = compaction
     style['data_rectangles_mm'] = [dict(gid=a.get_gid(), width=a.get_position().width*fig.get_figwidth()*25.4,
                                       height=a.get_position().height*fig.get_figheight()*25.4)
                                     for a in fig.axes if a.axison]

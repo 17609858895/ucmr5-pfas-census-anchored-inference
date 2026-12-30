@@ -1,7 +1,4 @@
-"""Shared figure kit (v4), copied on 2026-10-25 from the CURE submission kit
-(美国UCMR水质与PFAS镜像/图件与复现代码/图件源码/scripts/figstyle.py); only project paths and PDF/PNG metadata changed.
-Composition method ported from the HodgeMap submission kit
-(全球污水厂微生物多样性/新论文设计/HodgeMap_figures_20261009/scripts/figkit.py):
+"""Shared figure kit.
 
 - every panel is drawn into its own gridspec cell and registered together with its colour bars,
   legends and inset axes (draw_panel);
@@ -37,7 +34,7 @@ from ml_publication_style import configure_publication_style, style_axis, numeri
 from scientific_palettes import get_palette, STYLE_COLORS  # noqa: E402
 from audit_palette_usage import validate_series_colors, audit_series_artists, _series_colours
 
-OUTPUT = pathlib.Path(__file__).resolve().parents[2]          # ML论文框架_20261025
+OUTPUT = pathlib.Path(__file__).resolve().parents[2]
 RES = OUTPUT / "results"
 STATE_KML = OUTPUT / "地图底图/cb_2024_us_state_20m.kml"
 FIG = OUTPUT / "figures"
@@ -339,13 +336,18 @@ def schematic(ax, filename):
 
 
 def _export(fig, folder, stem, letters_on):
-    report = refine_layout(fig)
+    if letters_on:
+        from compact_layout import compact
+        report, compaction = compact(fig, refine_layout, _panel_bbox, LETTER_PT, stem)
+    else:
+        report, compaction = refine_layout(fig), None
     letters = add_letters(fig, report) if letters_on else []
     style = audit_style(fig)
     style['actual_categorical_artists']=audit_categorical_artists(fig)
     style.update(alignment_max_residual_pt=max((r["max_residual_pt"] for r in report), default=0),
                  panel_letters=letters, label_overlaps=audit_overlaps(fig))
     style['canvas_mm'] = (fig.get_size_inches()*25.4).tolist()
+    style['compaction'] = compaction
     # Measure the actual rendered content, including tick labels and legends.
     # This records physical whitespace; GridSpec fractions alone do not do so.
     fig.draw_without_rendering()

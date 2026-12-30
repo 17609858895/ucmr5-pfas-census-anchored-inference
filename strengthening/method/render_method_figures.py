@@ -128,6 +128,8 @@ def main_grid(fig):
     head.legend(handles=policy_handles(),ncol=4,loc='center',handlelength=.7,handletextpad=.3,columnspacing=.6,borderpad=0)
     return grid_three(fig,wspace=.08)
 
+LEG_NCOL,LEG_H=2,.24        # legend columns/height in panels d-f; the merged SI figure uses one legend row
+
 def supplement_grid(fig):
     g=fig.add_gridspec(3,2,left=.085,right=.99,bottom=.055,top=.985,wspace=.18,hspace=.16)
     return [g[r,c] for r in range(3) for c in range(2)]
@@ -168,7 +170,7 @@ def interval_frontier(fig,ss,ctx):
     ax.set_xlim(5.30,6.01);ax.set_ylim(89.9,96.1);ax.set_xticks([5.4,5.7,6]);ax.set_yticks([90,93,96]);style(ax,'Width (percentage points)','Coverage (%)')
 
 def information_mse(fig,ss,ctx):
-    gs=ss.subgridspec(2,1,height_ratios=[.24,1],hspace=.10);legend_strip(fig,gs[0],state_target_handles(),2,columnspacing=.4,handlelength=.65,handletextpad=.25)
+    gs=ss.subgridspec(2,1,height_ratios=[LEG_H*1.15,1],hspace=.16);legend_strip(fig,gs[0],state_target_handles(),LEG_NCOL,columnspacing=.4,handlelength=.65,handletextpad=.25)
     ax=fig.add_subplot(gs[1]);regimes=['operational_learned_error','operational_sd_proxy','cold_region_sd_proxy']
     g=ALL[ALL.rule.eq('R12')&ALL.budget_full_equivalents.eq(300)&ALL.policy.eq('uniform20')&ALL.coefficient.eq('tuned')]
     for j,state in enumerate(['MI','WA']):
@@ -182,7 +184,7 @@ def information_mse(fig,ss,ctx):
     for tick in ax.get_xticklabels():tick.set_ha('right')
 
 def calendar_coverage(fig,ss,ctx):
-    gs=ss.subgridspec(2,1,height_ratios=[.24,1],hspace=.10);legend_strip(fig,gs[0],state_target_handles(),2,columnspacing=.4,handlelength=.65,handletextpad=.25)
+    gs=ss.subgridspec(2,1,height_ratios=[LEG_H*1.15,1],hspace=.16);legend_strip(fig,gs[0],state_target_handles(),LEG_NCOL,columnspacing=.4,handlelength=.65,handletextpad=.25)
     ax=fig.add_subplot(gs[1]);pols=['srs_full_hajek','neyman5_full_difference','uniform20','pps_two_phase_hajek']
     for j,state in enumerate(['MI','WA']):
         g=CALENDAR[CALENDAR.population.eq(state)&~CALENDAR.coefficient.eq('one')]
@@ -203,9 +205,9 @@ def correction_points():
     return pd.concat([e,z],ignore_index=True)
 
 def correction_scatter(fig,ss,ctx):
-    gs=ss.subgridspec(2,1,height_ratios=[.24,1],hspace=.10)
+    gs=ss.subgridspec(2,1,height_ratios=[LEG_H*1.15,1],hspace=.16)
     spec=[('MI','MI','o'),('WA','WA','D'),('fitted','Fitted','^'),('auc-match','AUC-matched','s')]
-    legend_strip(fig,gs[0],[Line2D([],[],ls='',marker=mk,mfc=COL[k],mec=INK,mew=.6,ms=5.2,label=l) for k,l,mk in spec],2,columnspacing=.7)
+    legend_strip(fig,gs[0],[Line2D([],[],ls='',marker=mk,mfc=COL[k],mec=INK,mew=.6,ms=5.2,label=l) for k,l,mk in spec],LEG_NCOL,columnspacing=.7)
     ax=fig.add_subplot(gs[1]);d=correction_points()
     for k,label,mk in spec:
         g=d[d.group.eq(k)];ax.scatter(g.zero_missed_full_fraction*100,g.coverage_kg*100,s=30,marker=mk,c=COL[k],edgecolor=INK,linewidth=.6,zorder=3)
@@ -233,7 +235,7 @@ Coverage bars are 95% Wilson binomial Monte Carlo intervals for 1,000 independen
 ''',encoding='utf-8')
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--only',choices=['main','supplement','all'],default='all');a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--only',choices=['main','supplement','all','merged-si'],default='all');a=ap.parse_args()
     save_source_data()
     if a.only in ['main','all']:
         builders=[main_mse('MI','systems'),main_mse('WA','systems'),main_mse('MI','people'),main_mse('WA','people'),main_coverage('MI'),main_coverage('WA')]
@@ -241,6 +243,11 @@ def main():
     if a.only in ['supplement','all']:
         builders=[pseudo_mse('systems'),pseudo_mse('people'),interval_frontier,information_mse,calendar_coverage,correction_scatter]
         layout.save_modules(builders,'Fig_S6','Fig_S6',supplement_grid,figsize_mm=(190,200),sizes_mm=[(180,100)]*6)
+    if a.only=='merged-si':
+        globals().update(LEG_NCOL=2,LEG_H=.42)
+        # SI Fig. S3 rows 3-5 (panels e-j): former Fig. S6 merged below the interval/completion panels a-d
+        builders=[pseudo_mse('systems'),pseudo_mse('people'),interval_frontier,information_mse,calendar_coverage,correction_scatter]
+        layout.save_modules(builders,'FigS3_partB','FigS3_partB',supplement_grid,figsize_mm=(190,152),sizes_mm=[(180,100)]*6,letters='efghij')
     assert HASHES=={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [DATA/'external_primary_R12_B300.csv',DATA/'external_design_complete_v2.csv',DATA/'external_calendar_R12_B100.csv',DATA/'range_newseeds10_14/completion_small_by_seed.csv']}
     (QA/'source_and_palette_audit.json').write_text(json.dumps({'source_hashes_unchanged':HASHES,'palette':'nature_new','series_colors':COL,'main_policies':POLICIES,'native_minimum_font_pt':12,'main_layout':'three content rows, two state columns','MSE_intervals':'none drawn','coverage_bars':'95% Wilson binomial Monte Carlo intervals for R1000','Neyman_reference':'target specific, no joint point'},indent=2),encoding='utf-8')
 if __name__=='__main__':main()

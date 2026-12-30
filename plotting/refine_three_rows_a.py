@@ -113,7 +113,7 @@ def small_composition4(fig,ss,ctx):
             if value>=10:ax.text(start+value/2,j,f'{value:.0f}',
                                 ha='center',va='center',fontsize=10.5)
         left+=values
-    ax.set_yticks(range(3),['Systems','People','UCMR5 sample'])
+    ax.set_yticks(range(3),['Systems','Population','UCMR5 sample'])
     ax.set_ylim(2.55,-.55);ax.set_xlim(0,100);ax.set_xticks([0,25,50,75,100])
     _style(ax,'Share within small systems (%)')
 

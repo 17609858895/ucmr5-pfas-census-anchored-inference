@@ -116,7 +116,7 @@ def shared_coverage3(fig, ss, ctx):
                      mec=INK, mew=.5, ms=5.5, label=label)
                for estimand, marker, label in [
                    ("systems", "s", "Systems"),
-                   ("people", "D", "People served")]]
+                   ("people", "D", "Population")]]
     legend_strip(fig, g[0], handles, 2, columnspacing=.8, handletextpad=.25)
     ax = fig.add_subplot(g[1])
     d = shared_design_summary3()
@@ -184,7 +184,7 @@ def ablation_dots3(fig, ss, ctx):
     handles = [Line2D([], [], ls="", marker=marker, mfc=C[estimand],
                      mec=INK, mew=.5, ms=5.5, label=label)
                for estimand, marker, label in [("systems", "s", "Systems"),
-                                               ("people", "D", "People")]]
+                                               ("people", "D", "Population")]]
     legend_strip(fig, g[0], handles, 2)
     ax = fig.add_subplot(g[1])
     labels = ["ANCHOR", "τ = 0.25", "τ = 0.75", "λ = 1", "Fixed n",

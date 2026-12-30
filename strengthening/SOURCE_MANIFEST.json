@@ -1,5 +1,5 @@
 {
-  "release": "2026-11-15 figure revision: Fig. 1d, vector Fig. 3a shared with the graphical abstract, Fig. 7e",
+  "release": "2026-12-31 additional sensitivity analyses and figure layouts",
   "line_endings": "LF for current added source and manifest hashes",
   "files": [
     {
@@ -19,23 +19,28 @@
     },
     {
       "path": "FIGURE_NUMBERING.md",
-      "bytes": 1968,
-      "sha256": "a12377110d043fc3dfb32f32d32c70140948ee0bffcc7b56daa7bdf5ff2d5637"
+      "bytes": 2267,
+      "sha256": "3b0af772132848144729a2a4db8ff1c433eca727ae36c895d4dbfe82a40b6480"
     },
     {
       "path": "README.md",
-      "bytes": 11635,
-      "sha256": "0fd44cb5e0815babb867465595b5e246e36b66c5b4aa3aba42768cf38e89aebf"
+      "bytes": 12334,
+      "sha256": "ddab51c808609e8c3a942fbe8290dad00a467ddcd16055212a47bb1007c6b98d"
     },
     {
       "path": "STRENGTHENING.md",
-      "bytes": 16716,
-      "sha256": "957c185ac097fa91a2e60c91454a569ffa4d2b539413928ea0d8881f1f0619b8"
+      "bytes": 18095,
+      "sha256": "86f1202e65e04cb9b1d35c32be8cc8c128144bd0668e57110efebc276608f534"
     },
     {
       "path": "analysis/f01b_cell_summary.py",
       "bytes": 1782,
       "sha256": "944fb8beaa9b584db00a341394c133ce5f44cf25c7337bf12f98504887a1988c"
+    },
+    {
+      "path": "compose_si_fig3.py",
+      "bytes": 3095,
+      "sha256": "d16bdffeace3292888b78073a3b4efc32f371d062220ce319b9f515be4d49e7a"
     },
     {
       "path": "draw_graphical_abstract.py",
@@ -49,18 +54,33 @@
     },
     {
       "path": "pictorial_scene.py",
-      "bytes": 11443,
-      "sha256": "176ebb392dc02d9c4e6bd4b230a7b634acd14f79b54eefed2ef86c3f7df4e0fa"
+      "bytes": 11447,
+      "sha256": "d850f3611219461dbc876ef8a8b4a572c5719f9274ee59dda8970966153b36f6"
+    },
+    {
+      "path": "plotting/f04_fig4_census_validation.py",
+      "bytes": 7697,
+      "sha256": "b4a8b5f23d616707ebd20445d3c5c37e67680a51e805c9cc9bb3ec20b6539aa5"
+    },
+    {
+      "path": "plotting/f07_fig7_next_round_design.py",
+      "bytes": 6911,
+      "sha256": "1126c7100864ecb7181e8c194d48f7fc73952ecda2f1cb582fdaac27f37141bc"
+    },
+    {
+      "path": "plotting/figkit/compact_layout.py",
+      "bytes": 7202,
+      "sha256": "4f45c10df701f7e8752753449489a3341d928097ac21377164145ec2fa365f88"
     },
     {
       "path": "plotting/figkit/figstyle.py",
-      "bytes": 25550,
-      "sha256": "17ec194bbe279a90e690ec05f26abaf5a198948992b7ff04af54e6222ecb8904"
+      "bytes": 25768,
+      "sha256": "adf2210b65e7419e225367b47fee563ff429df4e430865fc08adac5f84071e96"
     },
     {
       "path": "plotting/generate_refined_figures.py",
-      "bytes": 25474,
-      "sha256": "f434dbea2e4f24abcfa4f22e68ad23fc4927c0cd308eafd7ab1dbcb25f5c38db"
+      "bytes": 25472,
+      "sha256": "18f92d69fc5e613f63d65da05453f9787f84d7917a9403b53a9fd0b508b44a7f"
     },
     {
       "path": "plotting/jhm_burden_panels.py",
@@ -69,13 +89,13 @@
     },
     {
       "path": "plotting/jhm_supporting_panels.py",
-      "bytes": 4092,
-      "sha256": "149bc6dbaca673b71b03b5355704c0dbad7d965a6afbb6c11cf8a6314f772521"
+      "bytes": 4749,
+      "sha256": "1a001894ecddfe0e5c15c2b0b0b2bc4c7133733e69e665996b86f2e80410d2b7"
     },
     {
       "path": "plotting/refine_jhm_figures.py",
-      "bytes": 3750,
-      "sha256": "b4e7915d4ad2ffb09d466f0c8f23c182cbba16c5c1a14ec595f1e83a104d6456"
+      "bytes": 3967,
+      "sha256": "ad57153e83472986843653c603bae7bc593e70e8ee3fd1408ba146f9a98fe684"
     },
     {
       "path": "plotting/refine_mechanism_round3.py",
@@ -84,18 +104,28 @@
     },
     {
       "path": "plotting/refine_overview_round3.py",
-      "bytes": 8691,
-      "sha256": "2baedf992c6858af6f69f8f662dd6676328c95dd7a31f4d1e15fad474e8ca2ca"
+      "bytes": 8696,
+      "sha256": "20d2e907e779b33694b51306d84583c3ad7c759a05eae73ab208a6cf3afc87c1"
+    },
+    {
+      "path": "plotting/refine_panels_round3.py",
+      "bytes": 11219,
+      "sha256": "9180b0befc4d38ef16d1e30780486044b98ea870286fa68bbec49ae1e24ceb51"
     },
     {
       "path": "plotting/refine_three_rows_a.py",
-      "bytes": 11323,
-      "sha256": "0a2fd9d571cce437df7fa03f2b08cdafdd9f502c93f6e79c2597928e18df8896"
+      "bytes": 11327,
+      "sha256": "e6014f61af29f7382ac7ada58b23ce66a867a931a3538a629a305a9af7b31a36"
     },
     {
       "path": "render_upgraded_figures.py",
-      "bytes": 18328,
-      "sha256": "51b7adff68022b56eac8cee2f59767f639342e4bd61e505cdb9a65ca5ec3b220"
+      "bytes": 19022,
+      "sha256": "f32d18e0b2961dbd36a0fd7bdf00cf7c63bc4ce90d4dbeace06baaf2a3744b50"
+    },
+    {
+      "path": "requirements-revision.txt",
+      "bytes": 75,
+      "sha256": "3ba5f873981f09768f30f66fb5bde29bb5d5328438ad729988691b6a489ddfaf"
     },
     {
       "path": "requirements-strengthening.txt",
@@ -109,8 +139,8 @@
     },
     {
       "path": "run_strengthening.py",
-      "bytes": 5643,
-      "sha256": "ee498641e5c496f8b707af9e106e2f26c2289986f826e523168cd875685729f4"
+      "bytes": 5745,
+      "sha256": "1828bad0610a4d8e5e26568b69ed44b4c6da409fc231eb044a3a0df1f3c9ccb4"
     },
     {
       "path": "strengthening/COMPACT_LAYOUT_VALIDATION.json",
@@ -131,6 +161,11 @@
       "path": "strengthening/REVIEWER_REVISION_VALIDATION.json",
       "bytes": 7366,
       "sha256": "8f2161f46007346eabc2c83cf01eb281911909a60f9658a1d3b4aa427944fb26"
+    },
+    {
+      "path": "strengthening/REVISION_20261231_VALIDATION.json",
+      "bytes": 10105,
+      "sha256": "3cc5632daa99291adb20cdd69bba69f3025c5e848a29b998baf9258b44e0a86e"
     },
     {
       "path": "strengthening/TARGETED_WHITESPACE_VALIDATION.json",
@@ -204,8 +239,8 @@
     },
     {
       "path": "strengthening/external/render_external_figures.py",
-      "bytes": 13580,
-      "sha256": "1130da3b0155e9597646675e6b6f9d4c3eae5d1a37100cd7f1a70c6871fda668"
+      "bytes": 14522,
+      "sha256": "a9b3fe2bf023ae83700b9c5526a16102ca2716bfc4ed34096c7fb6ecd2a955c9"
     },
     {
       "path": "strengthening/external/secondary_nonharmonized_states.py",
@@ -258,9 +293,14 @@
       "sha256": "d9fab3a161089f058ef942abc4d6e7181b386fa9194d5dfd393885eb3755c0a4"
     },
     {
+      "path": "strengthening/method/figure_helpers/figkit/compact_layout.py",
+      "bytes": 7202,
+      "sha256": "4f45c10df701f7e8752753449489a3341d928097ac21377164145ec2fa365f88"
+    },
+    {
       "path": "strengthening/method/figure_helpers/figkit/figstyle.py",
-      "bytes": 29183,
-      "sha256": "ef8f062c557fdc8d3536375fba3f110db67ffd434ff225a9e80858000418e2e5"
+      "bytes": 29018,
+      "sha256": "b1b0c73dfc379fa6a4a5b827896d72d84b00e55442c1642122bca02771bc28e8"
     },
     {
       "path": "strengthening/method/figure_helpers/figkit/publication_helpers/audit_palette_usage.py",
@@ -299,8 +339,8 @@
     },
     {
       "path": "strengthening/method/render_method_figures.py",
-      "bytes": 19177,
-      "sha256": "8ff50d425d99cc41a4fcad165b875983e9f3bedb3cf5fd6924c88dad17846efd"
+      "bytes": 19798,
+      "sha256": "362a44dccc65b0a7051c8e7965f2cc6ac3f936befbe5871fad47aa63a35f941a"
     },
     {
       "path": "strengthening/method/run_external_v2.py",
@@ -463,6 +503,76 @@
       "sha256": "b11d4882b5c4c4a840e9a64fba9099849d5685921c30293e5542c13f37d5f6dd"
     },
     {
+      "path": "strengthening/reference_results/revision/r01_spatial_cv.csv",
+      "bytes": 3805,
+      "sha256": "cef8b48e3089c5e046eb2656d22307286aeded368919253bfed3512f5850dc0a"
+    },
+    {
+      "path": "strengthening/reference_results/revision/r02_learners.csv",
+      "bytes": 3743,
+      "sha256": "a29410507dd456897581e99b2982d3aa242a90d9bb61575e34d15cf264454bda"
+    },
+    {
+      "path": "strengthening/reference_results/revision/r02_tuning.csv",
+      "bytes": 3046,
+      "sha256": "cb606c578eb5f2e81f424af18fcedf8455ff0a45e99ba03b37b80ab8116b5521"
+    },
+    {
+      "path": "strengthening/reference_results/revision/r03_pdp.csv",
+      "bytes": 7246,
+      "sha256": "a07d9d91095e0d6fd58f41808e8bf15ba2a011d9542b47bf7ee0ae8b5a6fe439"
+    },
+    {
+      "path": "strengthening/reference_results/revision/r03_shap_importance.csv",
+      "bytes": 2800,
+      "sha256": "268e8b340c27a2c4103b625bd9a4f5944d0b54648392f50652b9fc2c30b58b19"
+    },
+    {
+      "path": "strengthening/reference_results/revision/r04a_lambda.csv",
+      "bytes": 1501,
+      "sha256": "bd195ef0f726317358bc92b288415466f25bbbbf86fcaf8b28be07f097b4fae5"
+    },
+    {
+      "path": "strengthening/reference_results/revision/r04b_selection.csv",
+      "bytes": 3209,
+      "sha256": "c50a213be41b01bb649f8ea875e3751f85026f7b9d21b283aef15b332aef981f"
+    },
+    {
+      "path": "strengthening/reference_results/revision/r04c_missing_geography.csv",
+      "bytes": 1264,
+      "sha256": "226ab30dd30e8f112883d20dd2b428031e075ea1cb01f198094b26923907d9d2"
+    },
+    {
+      "path": "strengthening/reference_results/revision/r04d_balance.csv",
+      "bytes": 2752,
+      "sha256": "eda2bf0da64dffed896bc95ce18496a4b614035ec899cecd349db9a72c5c212d"
+    },
+    {
+      "path": "strengthening/reference_results/revision/r05_other_pfas.csv",
+      "bytes": 6431,
+      "sha256": "51ca7230777a9cc958f55fcbbda64e2bd0322ca9838c74086fa7dbb2886b1fc4"
+    },
+    {
+      "path": "strengthening/reference_results/revision/r06_by_seed.csv",
+      "bytes": 64420,
+      "sha256": "dbd3934062fb90926f85406c89214eeb65c4f724d4ccb990afeb7c718d15c5b2"
+    },
+    {
+      "path": "strengthening/reference_results/revision/r06_region_excluded_designs.csv",
+      "bytes": 8554,
+      "sha256": "57788ce6979c321be6a638062af05a1e51b8f7e20f26696c5410134a13234b3e"
+    },
+    {
+      "path": "strengthening/reference_results/revision/r07_depth_cost.csv",
+      "bytes": 35034,
+      "sha256": "8d5844ee2d3d7f0b2c6ea6abf4544f8115983fadf176eb7142b63e9ca1fd652a"
+    },
+    {
+      "path": "strengthening/reference_results/revision/r08_censoring.csv",
+      "bytes": 1319,
+      "sha256": "184e089e2f034e6a493c5c46b4b4884e8b5d403e47a64b1cb8edf7c3bfcd1779"
+    },
+    {
       "path": "strengthening/reference_results/spatial/buffer_matched_metrics.csv",
       "bytes": 1484,
       "sha256": "8e727d9bc0ec8049580ba0caeaea6a6da4d010ccb9211407d21d87d11cf72ab3"
@@ -496,6 +606,71 @@
       "path": "strengthening/reference_results/spatial/region_holdout/spatial_region_metrics.csv",
       "bytes": 17831,
       "sha256": "001cdf3b1c43189301882fe2dd644f0046f2e1b024006700bd32f48f092779b4"
+    },
+    {
+      "path": "strengthening/revision/README.md",
+      "bytes": 2630,
+      "sha256": "d18c8772a0605058d49b16e6e6f1411257bf52533bfc2021d6a153476b333b88"
+    },
+    {
+      "path": "strengthening/revision/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "strengthening/revision/r01_spatial_cv.py",
+      "bytes": 2346,
+      "sha256": "f090a57ba8b1aa4cbdfd12a2bce481147274854b771afdd8df0ed80578b9d0bc"
+    },
+    {
+      "path": "strengthening/revision/r01b_spatial_summary.py",
+      "bytes": 2260,
+      "sha256": "5c573cd39706a126b40f97f7eb78d0147a141d82a7978bdec6e412c7727f5cd7"
+    },
+    {
+      "path": "strengthening/revision/r02_learners.py",
+      "bytes": 5481,
+      "sha256": "33e6562abf2e0a26d34e707a7b2cafdc6113e8807763940758fe6612ba7a936b"
+    },
+    {
+      "path": "strengthening/revision/r03_shap.py",
+      "bytes": 2667,
+      "sha256": "ac6f94cab94bbba5b67a240adebadc3c85420e365984fa3308aa8c35a9122626"
+    },
+    {
+      "path": "strengthening/revision/r04_estimation.py",
+      "bytes": 6631,
+      "sha256": "99afeb838f03403b1e3733fb1b6f848bda7ee7c1244a9b396cbceb63b1cbd1c1"
+    },
+    {
+      "path": "strengthening/revision/r05_other_pfas.py",
+      "bytes": 4034,
+      "sha256": "d0a66af10b9981c44187e02d7cba96d3d7cbf668dbe4b02d9663ca4ae209b97e"
+    },
+    {
+      "path": "strengthening/revision/r06_region_excluded_designs.py",
+      "bytes": 4440,
+      "sha256": "9110acc07d1cb6a263f3cb51c1fbf58fbfb8db5761e59c2d917165a9a5419640"
+    },
+    {
+      "path": "strengthening/revision/r07_depth_cost.py",
+      "bytes": 4215,
+      "sha256": "99ce194c296aaa8604310c4b8169267d354853442255f65ce43e1e8969067b8e"
+    },
+    {
+      "path": "strengthening/revision/r08_censoring.py",
+      "bytes": 4379,
+      "sha256": "eaa4e7d4dc3c7e8c5d5bc80b56ee6baef447d22f177de024a19dd5a5fd7ce3e3"
+    },
+    {
+      "path": "strengthening/revision/render_revision_figures.py",
+      "bytes": 6441,
+      "sha256": "d900c075b588215fa104a5566343d5508c5e51b946a86afe41412cd8f886bbce"
+    },
+    {
+      "path": "strengthening/revision/rev_common.py",
+      "bytes": 3383,
+      "sha256": "3b5ec7cad05db77c8a7c4b44e5532d3079267cf838c207bb5e8e196bc55e8ccc"
     },
     {
       "path": "strengthening/spatial/__init__.py",
@@ -534,8 +709,8 @@
     },
     {
       "path": "strengthening/spatial/render_spatial_figures.py",
-      "bytes": 15429,
-      "sha256": "6b58ef9888103deff6212cf7fdd9db3366eb59f4722c0e17b6f6bfa549260a00"
+      "bytes": 15502,
+      "sha256": "ad3de769b153a3561d9968a78ab72645fbb41ec50f8e3a6bbcf7b63628a58c1a"
     },
     {
       "path": "strengthening/spatial/spatial_coordinate_diagnostic.py",
@@ -923,7 +1098,7 @@
     ],
     "validation": "strengthening/REVIEWER_REVISION_VALIDATION.json"
   },
-  "current_figure_revision": {
+  "previous_figure_revision": {
     "date": "2026-11-15",
     "base_commit": "89c1f494dbe8329a609c1f2141e579bd03f7eec4",
     "scope": "Figure-only revision: Fig. 1d cell heatmap, Fig. 3a vector scene shared with the graphical abstract, Fig. 7e allocation x depth grid, graphical-abstract script. Numerical analysis code and results unchanged.",
@@ -1007,5 +1182,10 @@
       }
     ],
     "validation": "strengthening/FIGURE_REVISION_20261115_VALIDATION.json"
+  },
+  "current_analysis_revision": {
+    "date": "2026-12-31",
+    "base_commit": "cc33a8ec2f4d6bd7286d7ef1e9801a39070ed10c",
+    "details": "strengthening/REVISION_20261231_VALIDATION.json"
   }
 }

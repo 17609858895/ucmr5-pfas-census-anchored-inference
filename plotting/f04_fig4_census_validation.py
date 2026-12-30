@@ -58,7 +58,7 @@ def panel_pareto(fig, ss, ctx):
     ax.set_yscale("log"); ax.minorticks_off(); ax.set_yticks([1, 3, 10, 30], ["1", "3", "10", "30"]); ax.set_ylim(.7, 30)
     ax.set_xlim(.3, 2.1); ax.set_xticks([.5, 1, 1.5, 2])
     ax.annotate("SRS", (1, 1), xytext=(6, -2), textcoords="offset points", fontsize=8.5, va="top")
-    style_axis(ax, xlabel="Efficiency, systems", ylabel="Efficiency, people")
+    style_axis(ax, xlabel="Efficiency, systems", ylabel="Efficiency, population")
 
 
 def panel_coverage(fig, ss, ctx):

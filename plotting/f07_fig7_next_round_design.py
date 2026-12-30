@@ -6,7 +6,7 @@ CV = pd.read_csv(FD / "fig7_coverage_by_n.csv"); S = pd.read_csv(FD / "fig7_smal
 # one colour per depth rule (panels a, c); estimand colours (panels b, d) follow C["systems"], C["people"]
 RC = {"full": PAL[1], "R2": PAL[2], "R12": PAL[6], "R1": PAL[0]}
 GROUPS = [("small (UCMR5 sample)", "Small", "o"), ("medium census", "Medium", "s"), ("large census", "Large", "^")]
-EST = [("systems", "Systems"), ("people", "People")]
+EST = [("systems", "Systems"), ("people", "Population")]
 
 
 def with_legend(fig, ss, handles, ncol, h=.16, loc="center right"):

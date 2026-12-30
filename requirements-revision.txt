@@ -1,0 +1,4 @@
+-r requirements-strengthening.txt
+xgboost>=3.2
+catboost>=1.2.10
+shap>=0.52

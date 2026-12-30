@@ -34,8 +34,8 @@ FIGURE_LABELS = dict(GA_LABELS)
 FIGURE_LABELS.update({
     'data': (31.8, 13.4, '970 measured / 56,591 systems', 10.2),
     'data_note': (31.8, 6.6, 'larger-system risk and error models', 9.0),
-    'target1': (96, 68.6, 'Exceeding systems', 12.5), 'target1_note': (96, 61.8, 'utility target', 10.0),
-    'target2': (94.7, 12.7, 'People served', 12.5), 'target2_note': (94.7, 5.9, 'population target', 10.0),
+    'target1': (96, 68.6, 'Exceeding systems', 12.5), 'target1_note': (96, 61.8, 'system target', 10.0),
+    'target2': (94.7, 12.7, 'Service population', 12.5), 'target2_note': (94.7, 5.9, 'population target', 10.0),
     'design': (160.1, 23.3, 'Allocation × sampling depth', 11.5),
     'design_note': (160.1, 13.4, 'equal analytical budgets', 9.3),
     'design_scope': (160.1, 6.8, 'finite-population and MI/WA tests', 8.7),
